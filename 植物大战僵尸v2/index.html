@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>植物大战僵尸</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="app">
+  <canvas id="game" width="800" height="600"></canvas>
+
+  <button id="btn-pause" title="暂停 (Esc)">❚❚</button>
+  <button id="btn-full" title="全屏 (F)">⛶</button>
+
+  <!-- ---------------- 主菜单 ---------------- -->
+  <div id="menu" class="screen">
+    <div class="menu-bg"></div>
+    <div class="fireflies"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+    <div class="menu-inner">
+      <div class="title-block">
+        <h1 id="menu-title">植物大战僵尸</h1>
+        <div class="title-en">PLANTS vs. ZOMBIES</div>
+      </div>
+
+      <div class="menu-buttons">
+        <button id="btn-adventure" class="menu-btn primary">开始冒险</button>
+        <button id="btn-levels" class="menu-btn">关卡选择</button>
+        <button id="btn-reset" class="menu-btn ghost">重置进度</button>
+      </div>
+
+      <div id="level-wrap" class="hidden">
+        <div id="level-list"></div>
+      </div>
+    </div>
+
+    <div class="menu-foot">
+      <span>方向键式操作 · 点击卡片选植物 · ESC 暂停 · F 全屏</span>
+      <span class="foot-warn">同人复刻练习作品，非商业用途</span>
+    </div>
+  </div>
+
+  <!-- ---------------- 选择植物卡片 ---------------- -->
+  <div id="seed-select" class="screen hidden">
+    <div class="menu-bg"></div>
+    <div class="fireflies"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+    <div class="ss-inner">
+      <h2 id="ss-title">选择你的植物</h2>
+      <p id="ss-sub"></p>
+
+      <div class="ss-slots-wrap">
+        <div class="ss-slots-label">携带卡槽（点击卡片放入 / 取出）</div>
+        <div id="ss-slots"></div>
+      </div>
+
+      <div class="ss-grid-wrap">
+        <div class="ss-grid-label">可用植物</div>
+        <div id="ss-grid"></div>
+      </div>
+
+      <div class="ss-buttons">
+        <button id="ss-auto" class="menu-btn">推荐携带</button>
+        <button id="ss-clear" class="menu-btn ghost">清空</button>
+        <button id="ss-start" class="menu-btn primary">开始战斗</button>
+        <button id="ss-back" class="menu-btn ghost">返回</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---------------- 暂停 / 结算 ---------------- -->
+  <div id="panel" class="screen hidden">
+    <div class="panel-box">
+      <h2 id="panel-title">暂停</h2>
+      <p id="panel-sub" style="display:none"></p>
+      <div id="panel-buttons"></div>
+    </div>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/art.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/entities.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

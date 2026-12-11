@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>植物大战僵尸 · Plants vs Zombies</title>
+<link rel="stylesheet" href="styles.css?v=17">
+<link rel="stylesheet" href="learn.css?v=1">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ 顶部：木纹种子槽 ============ -->
+  <header id="topbar">
+    <div id="seedbank">
+      <div id="sun-bank">
+        <canvas id="sun-icon" width="46" height="46"></canvas>
+        <span id="sun-count">75</span>
+      </div>
+      <div id="seedbar"></div>
+    </div>
+    <div class="hud-right">
+      <div id="level-label">1-1</div>
+      <button id="btn-quiz-boost" class="tool-btn" title="强化向日葵：答对缩短产阳光间隔">🌻</button>
+      <button id="btn-shovel" class="tool-btn" title="铲子：移除植物">🪏</button>
+      <button id="btn-pause" class="tool-btn" title="暂停">⏸</button>
+      <button id="btn-mute" class="tool-btn" title="音效开关"><span id="mute-icon">🔊</span></button>
+    </div>
+  </header>
+
+  <!-- ============ 游戏画布 ============ -->
+  <div id="stage">
+    <canvas id="game" width="960" height="560"></canvas>
+    <div id="banner"></div>
+    <div id="progress-wrap">
+      <div id="progress-track">
+        <div id="progress-fill"></div>
+        <div id="progress-flag">🚩</div>
+      </div>
+      <div id="wave-label">第 1 波 / 共 1 波</div>
+    </div>
+  </div>
+
+  <!-- ============ 覆盖层：加载页 ============ -->
+  <section id="screen-load" class="screen hidden">
+    <div class="load-inner">
+      <div class="pvz-logo">
+        <h1 class="game-title">植物大战僵尸</h1>
+        <div class="logo-sub">PLANTS <b>vs</b> ZOMBIES</div>
+      </div>
+      <div class="load-sign" id="btn-load">点击开始！</div>
+      <p class="load-tip">纯本地离线小游戏 · 点击任意处继续</p>
+    </div>
+  </section>
+
+  <!-- ============ 覆盖层：主菜单（墓碑） ============ -->
+  <section id="screen-title" class="screen hidden menu-screen">
+    <div class="pvz-logo menu-logo">
+      <h1 class="game-title">植物大战僵尸</h1>
+      <div class="logo-sub">PLANTS <b>vs</b> ZOMBIES</div>
+    </div>
+    <div class="tombstone">
+      <div class="stone-btn primary" id="btn-start" title="选择关卡开始冒险">开始冒险</div>
+      <div class="stone-btn" id="btn-survival">生存模式</div>
+      <div class="stone-btn" id="btn-learn" title="分章节学习游戏原理并做随堂测验">学习中心</div>
+      <div class="stone-btn locked">益智模式</div>
+      <div class="stone-btn locked">小游戏</div>
+      <div class="menu-foot" id="btn-help">玩法说明</div>
+    </div>
+  </section>
+
+  <!-- ============ 覆盖层：选关 ============ -->
+  <section id="screen-levels" class="screen hidden">
+    <div class="panel wide level-panel">
+      <h2>冒险地图</h2>
+      <div id="level-grid"></div>
+      <div class="btn-row">
+        <button class="big-btn" id="btn-levels-back">返回</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 覆盖层：选卡 ============ -->
+  <section id="screen-seed" class="screen hidden">
+    <div class="panel wide seed-panel">
+      <h2>选择你的种子</h2>
+      <p class="hint">点击卡片放入携带栏，最多 6 种。至少携带 1 种才能开始。</p>
+      <div id="seed-pool"></div>
+      <h3 class="carry-h">携带栏</h3>
+      <div id="seed-carry"></div>
+      <div class="btn-row">
+        <button class="big-btn" id="btn-seed-back">返回</button>
+        <button class="big-btn primary" id="btn-seed-go">开始战斗</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 覆盖层：玩法说明 ============ -->
+  <section id="screen-help" class="screen hidden">
+    <div class="panel wide help-panel">
+      <h2>玩法说明</h2>
+      <div class="help-grid">
+        <div>
+          <h4>基本流程</h4>
+          <ul>
+            <li>向日葵每 13 秒产 25 阳光，天上也会掉阳光。</li>
+            <li>点击阳光收集，攒够卡片的阳光消耗就能种植。</li>
+            <li>豌豆射手朝右射击，僵尸从最右边出现。</li>
+            <li>坚果墙用来拖住僵尸，为后排争取时间。</li>
+            <li>每行最左边有一台小推车，僵尸走到底会触发推车保命（每关每行仅一次）。</li>
+          </ul>
+        </div>
+        <div>
+          <h4>战斗技巧</h4>
+          <ul>
+            <li>前排坚果 + 后排输出是万能套路。</li>
+            <li>寒冰射手能让僵尸减速，配合高伤害更好。</li>
+            <li>樱桃炸弹一次性清掉 3×3 范围，留给僵尸扎堆时用。</li>
+            <li>土豆地雷便宜，但要 15 秒才能上膛。</li>
+            <li>大嘴花能一口吞掉一只僵尸，但咀嚼时毫无防备。</li>
+          </ul>
+        </div>
+        <div>
+          <h4>学习功能（学习版新增）</h4>
+          <ul>
+            <li>主菜单「学习中心」：8 章原理课 + 随堂测验，全部答对才解锁下一章。</li>
+            <li>冒险模式种植物前需先答对一题：答对获得 1~3 株种植额度，额度用完再答；答错可重答。</li>
+            <li>对局中点右上角「🌻 强化向日葵」：答对一题，新种下的向日葵产阳光间隔缩短 1.5 秒（最低 4 秒）。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="btn-row"><button class="big-btn" id="btn-help-back">返回</button></div>
+    </div>
+  </section>
+
+  <!-- ============ 覆盖层：暂停 ============ -->
+  <section id="screen-pause" class="screen hidden">
+    <div class="panel">
+      <h2>已暂停</h2>
+      <div class="btn-col">
+        <button class="big-btn primary" id="btn-resume">继续游戏</button>
+        <button class="big-btn" id="btn-restart">重新开始本关</button>
+        <button class="big-btn" id="btn-quit">回到主菜单</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 覆盖层：失败 ============ -->
+  <section id="screen-over" class="screen hidden">
+    <div class="panel">
+      <h2 class="lose">僵尸吃掉了你的脑子！</h2>
+      <p id="over-detail" class="detail"></p>
+      <div class="btn-col">
+        <button class="big-btn primary" id="btn-retry">再试一次</button>
+        <button class="big-btn" id="btn-over-menu">回到主菜单</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 覆盖层：过关 ============ -->
+  <section id="screen-clear" class="screen hidden">
+    <div class="panel">
+      <h2 class="win">关卡完成！</h2>
+      <p id="clear-detail" class="detail"></p>
+      <div class="btn-col">
+        <button class="big-btn primary" id="btn-next">下一关</button>
+        <button class="big-btn" id="btn-clear-menu">回到主菜单</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 覆盖层：通关 ============ -->
+  <section id="screen-victory" class="screen hidden">
+    <div class="panel">
+      <h2 class="win">🎉 恭喜通关！</h2>
+      <p class="detail">你守住了所有草坪，僵尸阵营彻底崩溃。</p>
+      <div class="btn-col">
+        <button class="big-btn primary" id="btn-victory-menu">回到主菜单</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 覆盖层：冒险答题门票（学习版新增） ============ -->
+  <section id="screen-quiz" class="screen hidden">
+    <div class="quiz-panel">
+      <div class="quiz-head">
+        <span id="quiz-tag">答题门票</span>
+        <span id="quiz-stat">本局答对 0 / 0</span>
+      </div>
+      <h2 id="quiz-q"></h2>
+      <div id="quiz-opts"></div>
+      <div id="quiz-why" class="hidden"></div>
+      <div class="quiz-actions">
+        <button class="big-btn primary hidden" id="btn-quiz-continue">继续战斗</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 覆盖层：学习中心（学习版新增） ============ -->
+  <section id="screen-learn" class="screen hidden">
+    <div class="learn-shell">
+      <header class="learn-head">
+        <div class="learn-heading">
+          <h2>学习中心</h2>
+          <div class="learn-sub">从「破解」到「复刻」· 8 章原理课 + 随堂测验</div>
+        </div>
+        <div class="learn-stat" id="learn-stat">已通过 0 / 8</div>
+        <button class="big-btn" id="btn-learn-back">返回主菜单</button>
+      </header>
+      <div class="learn-body">
+        <nav class="learn-nav" id="learn-nav"></nav>
+        <main class="learn-main">
+          <div id="learn-content"></div>
+          <div id="learn-quiz" class="hidden"></div>
+          <div class="learn-actions">
+            <button class="big-btn primary" id="btn-learn-quiz">开始随堂测验</button>
+            <button class="big-btn primary hidden" id="btn-learn-submit">提交答案</button>
+            <button class="big-btn hidden" id="btn-learn-retry">再做一次</button>
+            <button class="big-btn primary hidden" id="btn-learn-next">下一章</button>
+          </div>
+        </main>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script src="js/config.js?v=17"></script>
+<script src="js/audio.js?v=17"></script>
+<script src="js/sprites.js?v=17"></script>
+<script src="js/entities.js?v=17"></script>
+<script src="js/game.js?v=17"></script>
+<script src="js/ui.js?v=17"></script>
+<script src="js/exercise.js?v=1"></script>
+<script src="js/main.js?v=17"></script>
+<script src="js/learn.js?v=1"></script>
+</body>
+</html>
+
+
